@@ -24,3 +24,4 @@ assets/logo.jpg   # official logo (do not modify)
 ## Notes
 - Admin panel: open `/#admin`. Edits are saved in the browser's localStorage only (not shared). A real admin needs a backend/database.
 - Replace the emoji placeholders with real dish photos (`assets/dishes/`).
+- Branch photos: add `assets/branches/obour.jpg`, `newcairo.jpg`, `almaza.jpg` (landscape, ~1200×600). Until then a branded placeholder shows.

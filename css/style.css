@@ -23,7 +23,7 @@ nav div{display:flex;gap:18px;font-size:14px;overflow-x:auto}nav a:hover{color:v
 .tab.on{background:var(--red);border-color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.ph{height:130px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#2a0a0c,#111)}
+.ph{height:140px;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,#7a0f14,#1a0708 70%);overflow:hidden}.ph svg{width:92px;height:92px;transition:transform .5s cubic-bezier(.2,.8,.2,1.2)}.card:hover .ph svg{transform:rotate(-8deg) scale(1.12)}.card{transition:border-color .25s,transform .25s}.card:hover{border-color:var(--red);transform:translateY(-3px)}
 .card .in{padding:16px}.card h3{font-size:19px}.card p{color:var(--mut);font-size:14px;margin:4px 0 12px}
 .pr{display:flex;justify-content:space-between;align-items:center}.pr b{color:var(--red2)}
 .tag{font-size:11px;border:1px solid var(--line);padding:1px 7px;border-radius:20px;color:var(--mut);margin-left:6px}
@@ -39,3 +39,35 @@ footer{text-align:center;padding:32px 20px;color:var(--mut);border-top:1px solid
 #adm .r{display:grid;grid-template-columns:1fr 90px 60px;gap:8px;align-items:center;margin-bottom:6px;font-size:14px}#adm input{margin:0;padding:6px}
 .note{font-size:12px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>*{position:relative;z-index:1}
+.sticks{position:absolute!important;z-index:0!important;right:4%;top:0;height:100%;width:auto;opacity:.9;pointer-events:none}
+.st{fill:none;stroke:var(--red);stroke-width:14;stroke-linecap:round;stroke-dasharray:760;stroke-dashoffset:760;animation:draw 1.6s .2s cubic-bezier(.6,0,.2,1) forwards}
+.st.s2{animation-delay:.5s;stroke-width:9;stroke:#fff;opacity:.85}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kanji{position:absolute!important;z-index:0!important;left:3%;bottom:-4%;font:700 clamp(120px,28vw,340px)/1 "Shippori Mincho",serif;color:#fff;opacity:.05;letter-spacing:.05em;animation:fade 2s .8s both}
+@keyframes fade{from{opacity:0}to{opacity:.05}}
+.hl{animation:pop 1s .9s cubic-bezier(.2,.9,.3,1.3) both,float 6s 2s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1,.hero p,.hero .row{animation:up .8s both}.hero h1{animation-delay:1.3s}.hero p{animation-delay:1.5s}.hero .row{animation-delay:1.7s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.down{position:absolute!important;bottom:22px;left:50%;width:22px;height:22px;margin-left:-11px;border-right:2px solid var(--red2);border-bottom:2px solid var(--red2);transform:rotate(45deg);animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(8px) rotate(45deg)}}
+.marq{background:var(--red);overflow:hidden;white-space:nowrap;padding:10px 0;border-block:1px solid #000}
+.marq div{display:inline-flex;align-items:center;gap:26px;animation:mq 28s linear infinite;font:700 20px "Shippori Mincho",serif;letter-spacing:.2em}
+.marq i{width:8px;height:8px;border-radius:50%;background:#000}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wave{height:28px;max-width:1100px;margin:0 auto;opacity:.9;background:radial-gradient(circle at 50% 100%,transparent 9px,var(--red) 10px 11.5px,transparent 12.5px) 0 0/28px 28px repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.br{padding:0}.br .in{padding:16px}.br .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.br .btn{padding:10px 18px;font-size:14px}.br p{margin:4px 0}
+.bph{height:150px;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 130%,#7a0f14,#120405 70%);overflow:hidden}.bph img{width:100%;height:150px;object-fit:cover;display:block}
+.bph span{font:700 34px "Shippori Mincho",serif;letter-spacing:.3em;color:var(--red2)}.bph small{color:var(--mut)}
+.map{width:100%;height:190px;border:0;display:block;filter:invert(.92) hue-rotate(180deg) saturate(.7)}
+.offer{transition:transform .25s,border-color .25s}.offer:hover{transform:translateX(4px);border-left-width:6px}
+.btn{transition:background .2s,transform .2s}.btn:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.rv.in-v{opacity:1;transform:none}
+.wa{animation:pulse 2.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36688}70%{box-shadow:0 0 0 16px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.st{stroke-dashoffset:0}.rv{opacity:1;transform:none}.kanji{opacity:.05}}
+@media(max-width:600px){.sticks{right:-14%;opacity:.55}}
