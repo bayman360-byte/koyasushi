@@ -7,21 +7,47 @@
 <title>KOYA SUSHI | Sushi in Cairo – Asian Restaurant in Egypt</title>
 <meta name="description" content="KOYA SUSHI: authentic sushi and Asian cuisine in Cairo. Sushi delivery, dine-in and reservations at Obour, Fifth Settlement and Heliopolis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Inter:wght@200;300;400;500;600;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"KOYA SUSHI","servesCuisine":["Sushi","Japanese","Asian"],"areaServed":"Cairo, Egypt","sameAs":["https://instagram.com/koyasushieg"]}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav><a href="#top" aria-label="KOYA SUSHI home"><img class="nl" src="assets/logo.jpg" alt="KOYA Sushi Restaurant &amp; Café logo"></a><div><a href="#menu">Menu</a><a href="#about">About</a><a href="#branches">Branches</a><a href="#order">Order</a><a href="#reserve">Reserve</a><a href="#contact">Contact</a></div></nav>
+<nav class="nav" id="nav">
+<a class="brand" href="#top" aria-label="KOYA SUSHI home"><img src="assets/logo.jpg" alt="KOYA Sushi logo"></a>
+<div class="links"><a href="#reserve">BOOK A TABLE</a><a href="#menu">THE MENU</a><a href="#about">OUR STORY</a><a href="#branches">LOCATIONS</a><a href="#contact">CONTACT</a></div>
+<div class="soc"><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://facebook.com/" id="fbl" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a></div>
+</nav>
 
 <section class="hero" id="top">
-<svg class="sticks" viewBox="0 0 400 600" aria-hidden="true"><path class="st" d="M300 -20 L90 620"/><path class="st s2" d="M360 -10 L170 640"/></svg>
-<div class="kanji" aria-hidden="true">高野</div>
-<img class="hl" src="assets/logo.jpg" alt="KOYA Sushi Restaurant &amp; Café logo">
-<h1>A Taste of Asia, A World of Flavors.</h1>
-<p>Discover the Art of Sushi &amp; Asian Cuisine.</p>
-<div class="row"><a class="btn" href="#menu">Explore Our Menu</a><a class="btn o" href="#order">Order Now</a></div>
-<a class="down" href="#about" aria-label="Scroll down"></a>
+<div class="stage" aria-hidden="true">
+<div class="photo" id="photo"></div>
+<svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax meet">
+<defs>
+<radialGradient id="spot" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#2a1412" stop-opacity=".9"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
+<radialGradient id="ik" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".45" stop-color="#e5321b"/><stop offset="1" stop-color="#7d0c0a"/></radialGradient>
+<linearGradient id="rice" x1="0" x2="1"><stop offset="0" stop-color="#cfc9c0"/><stop offset=".45" stop-color="#fbf8f2"/><stop offset="1" stop-color="#8f8a84"/></linearGradient>
+<linearGradient id="stick" x1="0" x2="1"><stop offset="0" stop-color="#2a0d08"/><stop offset=".5" stop-color="#7a2a1a"/><stop offset="1" stop-color="#1c0805"/></linearGradient>
+<linearGradient id="nori" x1="0" x2="1"><stop offset="0" stop-color="#050807"/><stop offset=".35" stop-color="#1b2420"/><stop offset="1" stop-color="#020303"/></linearGradient><linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="300" cy="400" rx="330" ry="260" fill="url(#spot)"/>
+<ellipse cx="300" cy="492" rx="150" ry="18" fill="#000" opacity=".85" filter="url(#bl)"/>
+<g class="sushi">
+<path d="M215 365 L215 470 Q300 520 385 470 L385 365Z" fill="url(#nori)"/>
+<path d="M215 365 L215 470 Q300 520 385 470 L385 365Q300 400 215 365Z" fill="url(#sheen)"/>
+<ellipse cx="300" cy="365" rx="85" ry="30" fill="url(#rice)"/>
+<ellipse cx="300" cy="362" rx="76" ry="25" fill="#f4f0e9"/>
+<g id="roe"></g>
+</g>
+<ellipse cx="170" cy="525" rx="13" ry="5" fill="url(#ik)"/>
+<g class="chop">
+<path d="M700 -250 L732 -228 L412 384 L398 374Z" fill="url(#stick)"/>
+<path d="M690 -214 L722 -192 L404 404 L390 394Z" fill="url(#stick)" opacity=".95"/>
+</g>
+</svg>
+</div>
+<div class="shade"></div>
+<h1><span class="b">KOYA SUSHI</span><span class="l">Where Sushi Becomes <b>Art.</b></span></h1>
+<p class="lead">Discover the art of Japanese cuisine. Our chefs combine <b>authentic techniques</b>, exceptional ingredients, and <b>creative innovation</b> to deliver an unforgettable dining experience.</p>
 </section>
 <div class="marq" aria-hidden="true"><div><span>寿司</span><i></i><span>SUSHI</span><i></i><span>高野</span><i></i><span>KOYA</span><i></i><span>餐厅</span><i></i><span>CAFÉ</span><i></i><span>寿司</span><i></i><span>SUSHI</span><i></i><span>高野</span><i></i><span>KOYA</span><i></i><span>餐厅</span><i></i><span>CAFÉ</span><i></i></div></div>
 
@@ -68,6 +94,7 @@
 <footer>© KOYA SUSHI · From Asia to Your Table · <a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener">@koyasushieg</a> · <a href="#admin" id="al">Admin</a></footer>
 <a class="wa" id="fwa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
+<script src="js/hero.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>
