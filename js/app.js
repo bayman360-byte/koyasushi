@@ -4,8 +4,15 @@ var SEED=[
 ["Sushi Rolls","Spicy Salmon Roll","Fresh salmon with spicy mayo.",260,"🍣","Spicy"],
 ["Signature Rolls","KOYA Dragon Roll","Shrimp tempura topped with avocado and eel sauce.",340,"🐉",""],
 ["Signature Rolls","Red Fire Roll","Tuna, chili crunch, red tobiko.",360,"🔥","Spicy"],
-["Sushi Combos","Combo for Two","24 pieces, chef’s selection.",780,"🍱",""],
-["Sushi Combos","Sashimi Platter","Salmon, tuna and white fish.",690,"🍱",""],
+["Sushi Combos","Bush Pop Sushi","8 pieces of two different rolls in Koya’s push-pop tube.",240,"🍣",""],
+["Sushi Combos","Combo 12","4 Philadelphia, 4 California, 4 fried hosomaki.",370,"🍱",""],
+["Sushi Combos","Combo 20","4 Volcano, 4 Creamy Lava, 4 Crispy Shrimp, 4 Crab Crunchy, 4 Pinky G.",600,"🍱",""],
+["Sushi Combos","Combo 30","Spicy lemon, hoso tempura, Pinky G, California, crunchy shrimp, dynamite salmon, crab & salmon nigiri.",840,"🍱",""],
+["Sushi Combos","Combo 40","Hot lemon, salmon hoso, hot mono, Philadelphia, fried hoso, crunchy salmon, creamy lava & more.",1100,"🍱",""],
+["Sushi Combos","Combo 50","Chef’s selection of 50 pieces: special rolls, hoso & nigiri.",1300,"🍱",""],
+["Sushi Combos","Combo 70","Chef’s selection of 70 pieces: special rolls, hoso & nigiri.",1850,"🍱",""],
+["Sushi Combos","Combo 100","Chef’s selection of 100 pieces: special rolls, hoso & nigiri.",2500,"🍱",""],
+["Sushi Combos","Kids Combo","Kid-friendly mini rolls & crispy pieces.",300,"🍱",""],
 ["Japanese Starters","Edamame","Steamed, sea salt.",110,"🫛","Vegan"],
 ["Japanese Starters","Chicken Gyoza","Pan-fried dumplings, ponzu dip.",150,"🥟",""],
 ["Asian Noodles","Chicken Yakisoba","Wok noodles, vegetables, soy glaze.",210,"🍜",""],
@@ -29,9 +36,9 @@ sand:'<svg viewBox="0 0 100 100"><rect x="16" y="26" width="68" height="16" rx="
 cup:'<svg viewBox="0 0 100 100"><path d="M24 34 H70 L64 84 H30Z" fill="#f5f2ee"/><path d="M27 46 H67 L64 84 H30Z" fill="#d71920"/><rect x="20" y="28" width="54" height="8" rx="3" fill="#f5f2ee"/><path d="M58 30 L70 8" stroke="#d71920" stroke-width="5" stroke-linecap="round"/></svg>'};
 var CI={"Sushi Rolls":"maki","Signature Rolls":"maki","Sushi Combos":"nig","Japanese Starters":"nig","Asian Noodles":"bowl","Pasta":"bowl","Pizza":"pizza","Risotto":"bowl","Sandwiches":"sand","Drinks & Desserts":"cup"};
 var S={items:[],wa:"201000000000"},cart={},cat=CATS[0];
-try{var sv=JSON.parse(localStorage.getItem("koya")||"null");if(sv&&sv.items)S=sv}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("koya2")||"null");if(sv&&sv.items)S=sv}catch(e){}
 if(!S.items.length)S.items=SEED.map(function(x,i){return{id:i,c:x[0],n:x[1],d:x[2],p:x[3],e:x[4],t:x[5],on:1}});
-function save(){try{localStorage.setItem("koya",JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem("koya2",JSON.stringify(S))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function card(it){var d=el("div","card"),p=el("div","ph"),b=el("div","in"),h=el("h3","",it.n);
@@ -42,7 +49,7 @@ p.innerHTML=IC[CI[it.c]||"maki"];pr.append(el("b","",it.p+" EGP"),q);b.append(h,
 function add(id,v){cart[id]=Math.max(0,(cart[id]||0)+v);drawMenu();drawCart()}
 function drawMenu(){var t=$("tabs");t.textContent="";CATS.forEach(function(c){var b=el("button","tab"+(c==cat?" on":""),c);b.onclick=function(){cat=c;drawMenu()};t.appendChild(b)});
 var g=$("items");g.textContent="";S.items.filter(function(i){return i.on&&i.c==cat}).forEach(function(i){g.appendChild(card(i))});
-var f=$("feat");f.textContent="";S.items.filter(function(i){return i.on}).slice(2,5).forEach(function(i){f.appendChild(card(i))})}
+var f=$("feat");if(f){f.textContent="";S.items.filter(function(i){return i.on}).slice(2,5).forEach(function(i){f.appendChild(card(i))})}}
 function lines(){return S.items.filter(function(i){return cart[i.id]>0})}
 function total(){return lines().reduce(function(s,i){return s+i.p*cart[i.id]},0)}
 function drawCart(){var u=$("cl");u.textContent="";var L=lines();if(!L.length)u.appendChild(el("li","","Your cart is empty."));
@@ -70,7 +77,7 @@ d.append(el("span","",it.n),p,k);r.appendChild(d)});
 $("nc").textContent="";CATS.forEach(function(c){$("nc").appendChild(el("option","",c))});$("aw").value=S.wa}
 $("na").onclick=function(){var n=$("nn").value.trim();if(!n)return;S.items.push({id:Date.now(),c:$("nc").value,n:n,d:"New dish",p:+$("np").value||0,e:"🍣",t:"",on:1});save();drawAdm();drawMenu();$("nn").value=""};
 $("aw").onchange=function(){S.wa=$("aw").value.replace(/\D/g,"")||S.wa;save();links()};
-$("reset").onclick=function(){try{localStorage.removeItem("koya")}catch(e){}location.reload()};
+$("reset").onclick=function(){try{localStorage.removeItem("koya2")}catch(e){}location.reload()};
 ["ob","om","on","op","oa","rb","rd","rt","rg","rn"].forEach(function(i){$(i).oninput=links;$(i).onchange=links});
 function hash(){$("adm").classList.toggle("on",location.hash=="#admin")}
 window.onhashchange=hash;

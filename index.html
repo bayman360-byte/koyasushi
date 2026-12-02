@@ -1,73 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="lock intro">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KOYA SUSHI | Sushi in Cairo – Asian Restaurant in Egypt</title>
-<meta name="description" content="KOYA SUSHI: authentic sushi and Asian cuisine in Cairo. Sushi delivery, dine-in and reservations at Obour, Fifth Settlement and Heliopolis.">
+<meta name="description" content="KOYA SUSHI: where sushi becomes art. Authentic sushi and Asian cuisine in Cairo. Delivery, dine-in and reservations at Obour, Fifth Settlement and Heliopolis.">
+<meta property="og:title" content="KOYA SUSHI – Where Sushi Becomes Art.">
+<meta property="og:image" content="assets/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Inter:wght@200;300;400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;800&family=Playfair+Display:wght@400;500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"KOYA SUSHI","servesCuisine":["Sushi","Japanese","Asian"],"areaServed":"Cairo, Egypt","sameAs":["https://instagram.com/koyasushieg"]}</script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/story.css">
+<noscript><style>html.lock{overflow:auto}html.lock #stage{position:absolute}html.intro .nav,html.intro #jar{opacity:1}</style></noscript>
 </head>
 <body>
-<nav class="nav" id="nav">
-<a class="brand" href="#top" aria-label="KOYA SUSHI home"><img src="assets/logo.jpg" alt="KOYA Sushi logo"></a>
-<div class="links"><a href="#reserve">BOOK A TABLE</a><a href="#menu">THE MENU</a><a href="#about">OUR STORY</a><a href="#branches">LOCATIONS</a><a href="#contact">CONTACT</a></div>
-<div class="soc"><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://facebook.com/" id="fbl" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+<a class="brand" href="#top" data-go="0" aria-label="KOYA SUSHI home"><img src="assets/logo.jpg" alt="KOYA Sushi Restaurant &amp; Café logo"></a>
+<div class="links">
+<a href="#reserve" data-to="#reserve">BOOK A TABLE</a>
+<a href="#menu" data-go="2">THE MENU</a>
+<a href="#about" data-to="#about">OUR STORY</a>
+<a href="#branches" data-to="#branches">LOCATIONS</a>
+<a href="#contact" data-to="#contact">CONTACT</a>
+</div>
+<div class="soc">
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+<a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a href="https://facebook.com/" id="fbl" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
+</div>
 </nav>
 
-<section class="hero" id="top">
-<div class="stage" aria-hidden="true">
-<div class="photo" id="photo"></div>
-<svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax meet">
-<defs>
-<radialGradient id="spot" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#2a1412" stop-opacity=".9"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
-<radialGradient id="ik" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".45" stop-color="#e5321b"/><stop offset="1" stop-color="#7d0c0a"/></radialGradient>
-<linearGradient id="rice" x1="0" x2="1"><stop offset="0" stop-color="#cfc9c0"/><stop offset=".45" stop-color="#fbf8f2"/><stop offset="1" stop-color="#8f8a84"/></linearGradient>
-<linearGradient id="stick" x1="0" x2="1"><stop offset="0" stop-color="#2a0d08"/><stop offset=".5" stop-color="#7a2a1a"/><stop offset="1" stop-color="#1c0805"/></linearGradient>
-<linearGradient id="nori" x1="0" x2="1"><stop offset="0" stop-color="#050807"/><stop offset=".35" stop-color="#1b2420"/><stop offset="1" stop-color="#020303"/></linearGradient><linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="9"/></filter>
-</defs>
-<ellipse cx="300" cy="400" rx="330" ry="260" fill="url(#spot)"/>
-<ellipse cx="300" cy="492" rx="150" ry="18" fill="#000" opacity=".85" filter="url(#bl)"/>
-<g class="sushi">
-<path d="M215 365 L215 470 Q300 520 385 470 L385 365Z" fill="url(#nori)"/>
-<path d="M215 365 L215 470 Q300 520 385 470 L385 365Q300 400 215 365Z" fill="url(#sheen)"/>
-<ellipse cx="300" cy="365" rx="85" ry="30" fill="url(#rice)"/>
-<ellipse cx="300" cy="362" rx="76" ry="25" fill="#f4f0e9"/>
-<g id="roe"></g>
-</g>
-<ellipse cx="170" cy="525" rx="13" ry="5" fill="url(#ik)"/>
-<g class="chop">
-<path d="M700 -250 L732 -228 L412 384 L398 374Z" fill="url(#stick)"/>
-<path d="M690 -214 L722 -192 L404 404 L390 394Z" fill="url(#stick)" opacity=".95"/>
-</g>
-</svg>
+<main id="stage">
+<!-- Scene 0: hero -->
+<div class="layer" id="L0" aria-label="KOYA SUSHI">
+<h1 id="h1"><span class="b">KOYA SUSHI</span><span class="l">Where Sushi Becomes <b>Art.</b></span></h1>
 </div>
-<div class="shade"></div>
-<h1><span class="b">KOYA SUSHI</span><span class="l">Where Sushi Becomes <b>Art.</b></span></h1>
-<p class="lead">Discover the art of Japanese cuisine. Our chefs combine <b>authentic techniques</b>, exceptional ingredients, and <b>creative innovation</b> to deliver an unforgettable dining experience.</p>
-</section>
-<div class="marq" aria-hidden="true"><div><span>寿司</span><i></i><span>SUSHI</span><i></i><span>高野</span><i></i><span>KOYA</span><i></i><span>餐厅</span><i></i><span>CAFÉ</span><i></i><span>寿司</span><i></i><span>SUSHI</span><i></i><span>高野</span><i></i><span>KOYA</span><i></i><span>餐厅</span><i></i><span>CAFÉ</span><i></i></div></div>
 
-<section id="about">
-<h2>About KOYA</h2><p class="sub">From Asia to Your Table.</p>
-<div class="two"><p>KOYA SUSHI is a modern Asian food destination. We bring together the flavors of Asia (Japanese sushi, noodles and international Asian-inspired dishes) with a refined dining experience.</p>
+<!-- Scene 1: signature creations -->
+<div class="layer" id="L1" aria-label="Signature creations">
+<div class="ghost" id="ghost">Crafted to Perfection.</div>
+<div class="chips" id="chips">
+<div class="chip"><div class="in"><span class="ring"><i style="background-image:url(assets/c1.jpg)"></i></span><b>Fresh Salmon</b><span>Simple &amp; clean</span></div></div>
+<div class="chip"><div class="in"><span class="ring"><i style="background-image:url(assets/c2.jpg)"></i></span><b>Philadelphia</b><span>Salmon &amp; cream cheese</span></div></div>
+<div class="chip"><div class="in"><span class="ring"><i style="background-image:url(assets/c3.jpg)"></i></span><b>Creamy Lava</b><span>Rich &amp; golden</span></div></div>
+<div class="chip"><div class="in"><span class="ring"><i style="background-image:url(assets/c4.jpg)"></i></span><b>Crispy Shrimp</b><span>Crunchy tempura roll</span></div></div>
+<div class="chip"><div class="in"><span class="ring"><i style="background-image:url(assets/c5.jpg)"></i></span><b>California</b><span>Sesame uramaki</span></div></div>
+</div>
+</div>
+
+<!-- Scene 2: combos -->
+<div class="layer" id="panel" aria-label="Koya combos">
+<div class="combos" id="combos"></div>
+<div class="vk" aria-hidden="true">盛り合わせ</div>
+</div>
+
+<!-- pinned sushi -->
+<div id="jar"><img id="jimg" src="assets/float.webp" width="1000" height="1250" alt="Salmon sushi rolls floating above a black plate" draggable="false"></div>
+<div class="lead" id="lead"><p>Discover the art of Japanese cuisine. Our chefs combine <b>authentic techniques</b>, exceptional ingredients, and <b>creative innovation</b> to deliver an unforgettable dining experience.</p></div>
+
+<!-- Scene 3: final call to action -->
+<div class="layer" id="scene" aria-label="Experience KOYA">
+<div class="bg"></div><div class="shade"></div>
+<div class="cta">
+<p class="eye">KOYA SUSHI · CAIRO</p>
+<div class="cta-t" role="heading" aria-level="2">Experience KOYA.</div>
+<div class="cta-b"><a class="btn" href="#menu" data-to="#menu">EXPLORE THE MENU</a><a class="btn o" href="#order" data-to="#order">ORDER NOW</a></div>
+</div>
+<a class="more" href="#about" data-to="#about" aria-label="Continue to the site"><i></i></a>
+</div>
+</main>
+
+<div id="site">
+
+<section id="about" class="sec-story"><div class="two story">
+<figure><img src="assets/story.webp" alt="Sushi rolls floating above a plate" loading="lazy"></figure>
+<div><h2>More Than Sushi.<br>It’s an Experience.</h2>
+<p>KOYA SUSHI is a modern Asian food destination. We bring together the flavors of Asia (Japanese sushi, noodles and international Asian-inspired dishes) with a refined dining experience.</p>
 <p>Fresh, high-quality ingredients, careful attention to detail and beautiful presentation in every plate, served in a modern and comfortable setting.</p></div>
-</section>
+</div></section>
 
-<section id="best"><h2>Best Sellers</h2><p class="sub">Guest favorites, straight from the roll station.</p><div class="grid" id="feat"></div></section>
+<section id="menu"><h2>The Menu</h2><p class="sub">Tap a category, then add dishes to your order.</p><div class="tabs" id="tabs"></div><div class="grid" id="items"></div></section>
 
-<section id="menu"><h2>Our Menu</h2><p class="sub">Tap a category, then add dishes to your order.</p><div class="tabs" id="tabs"></div><div class="grid" id="items"></div></section>
+<section id="branches"><h2>Our Locations</h2><p class="sub">Three locations across Greater Cairo.</p><div class="two" id="br"></div></section>
 
-<div class="wave" aria-hidden="true"></div>
-<section id="offers"><h2>Offers &amp; Celebrations</h2><p class="sub">&nbsp;</p>
-<div class="two"><div class="offer"><h3>Sushi Combo Deal</h3><p>Ask about our current combo promotions at every branch.</p></div>
-<div class="offer"><h3>Birthdays &amp; Group Bookings</h3><p>Celebrate with KOYA. Message us on WhatsApp to arrange your table.</p></div></div></section>
-
-<div class="wave" aria-hidden="true"></div>
-<section id="branches"><h2>Our Branches</h2><p class="sub">Three locations across Greater Cairo.</p><div class="two" id="br"></div></section>
+<section id="reserve"><h2>Your Table Awaits.</h2><p class="sub">Request a table, we’ll confirm on WhatsApp.</p>
+<div style="max-width:520px"><label>Branch</label><select id="rb"></select><label>Date</label><input id="rd" type="date"><label>Time</label><input id="rt" type="time" value="20:00"><label>Guests</label><input id="rg" type="number" min="1" max="40" value="2"><label>Name</label><input id="rn">
+<a class="btn" id="rwa" target="_blank" rel="noopener">Send Reservation Request</a></div></section>
 
 <section id="order"><h2>Online Ordering</h2><p class="sub">Build your order, then confirm it on WhatsApp.</p>
 <div class="two"><div class="cart"><h3>Your Order</h3><ul id="cl"></ul><div class="pr"><span>Total</span><b id="tot">0 EGP</b></div></div>
@@ -78,9 +100,8 @@
 <a class="btn" id="owa" target="_blank" rel="noopener">Review &amp; Send on WhatsApp</a>
 <p class="note">Also available on delivery apps: add your links in the admin panel.</p></div></div></section>
 
-<section id="reserve"><h2>Reservations</h2><p class="sub">Request a table, we’ll confirm on WhatsApp.</p>
-<div style="max-width:520px"><label>Branch</label><select id="rb"></select><label>Date</label><input id="rd" type="date"><label>Time</label><input id="rt" type="time" value="20:00"><label>Guests</label><input id="rg" type="number" min="1" max="40" value="2"><label>Name</label><input id="rn">
-<a class="btn" id="rwa" target="_blank" rel="noopener">Send Reservation Request</a></div></section>
+<section id="insta"><h2>@koyasushieg</h2><p class="sub">Follow the table on Instagram.</p>
+<div class="ig"><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Koya on Instagram"><img src="assets/i1.jpg" alt="" loading="lazy"></a><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Koya on Instagram"><img src="assets/c2.jpg" alt="" loading="lazy"></a><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Koya on Instagram"><img src="assets/i2.jpg" alt="" loading="lazy"></a><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Koya on Instagram"><img src="assets/c5.jpg" alt="" loading="lazy"></a><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Koya on Instagram"><img src="assets/i3.jpg" alt="" loading="lazy"></a><a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener" aria-label="Koya on Instagram"><img src="assets/c3.jpg" alt="" loading="lazy"></a></div></section>
 
 <section id="contact"><h2>Contact Us</h2><p class="sub">We’d love to hear from you.</p>
 <p><a class="btn" id="cwa" target="_blank" rel="noopener">WhatsApp Us</a> <a class="btn o" href="https://instagram.com/koyasushieg" target="_blank" rel="noopener">Instagram @koyasushieg</a></p></section>
@@ -91,10 +112,11 @@
 <label>Category for new dish</label><select id="nc"></select>
 <label>WhatsApp number (e.g. 201012345678)</label><input id="aw"><button class="btn o" id="reset">Reset all</button></section>
 
-<footer>© KOYA SUSHI · From Asia to Your Table · <a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener">@koyasushieg</a> · <a href="#admin" id="al">Admin</a></footer>
+<footer>© KOYA SUSHI · Where Sushi Becomes Art. · <a href="https://instagram.com/koyasushieg" target="_blank" rel="noopener">@koyasushieg</a> · <a href="#admin" id="al">Admin</a></footer>
+</div>
 <a class="wa" id="fwa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
-<script src="js/hero.js" defer></script>
+<script src="js/story.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

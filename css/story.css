@@ -1,0 +1,122 @@
+/* ===== KOYA four-scene pinned story ===== */
+:root{--ink:#f5f2ee;--mut:#a8a29c;--red:#d71920;--bgd:#050505}
+html{scroll-padding-top:70px;overscroll-behavior:none}
+html.lock,html.lock body{overflow:hidden;height:100%}
+body{background:var(--bgd);-webkit-font-smoothing:antialiased}
+img{-webkit-user-drag:none;user-select:none}
+
+/* nav (fixed, transparent over the story) */
+.nav{transition:opacity .35s ease-out,background .5s,padding .5s}
+html.intro .nav{opacity:0}
+.nav .brand img{mix-blend-mode:lighten}
+
+/* stage */
+#stage{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;overflow:hidden;z-index:1;background:var(--bgd);touch-action:none}
+html.lock #stage{position:fixed}
+#site{margin-top:100vh;margin-top:100svh;position:relative;z-index:2;background:var(--bgd)}
+.layer{position:absolute;inset:0;overflow:hidden}
+
+/* hero */
+#L0{z-index:1;pointer-events:none;will-change:opacity,transform}
+#h1{position:absolute;left:0;right:0;top:clamp(110px,19vh,190px);text-align:center;color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.02}
+#h1 span{display:block;opacity:0;transform:translateY(26px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#h1 .b{font-weight:800;font-size:clamp(44px,min(10.5vw,16.7vh),150px);letter-spacing:-.025em;transition-delay:.3s}
+#h1 .l{font-weight:200;font-size:clamp(24px,min(5.6vw,8.9vh),80px);letter-spacing:-.01em;margin-top:.12em;transition-delay:.7s}
+#h1 .l b{font-weight:800}
+html:not(.intro) #h1 span{opacity:1;transform:none}
+.lead{position:absolute;z-index:6;left:50%;bottom:clamp(26px,6vh,64px);width:min(620px,88vw);transform:translateX(-50%);text-align:center;pointer-events:none}
+.lead p{margin:0;color:#e9e4dd;font:300 clamp(12px,1.25vw,14px)/1.8 Inter,sans-serif;text-shadow:0 2px 24px #000;opacity:0;transition:opacity 1.6s 1.3s}
+.lead b{font-weight:600;color:#fff}
+html:not(.intro) .lead p{opacity:1}
+
+/* pinned sushi */
+#jar{position:absolute;z-index:5;left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none;opacity:1;transition:opacity .6s ease-out}
+html.intro #jar{opacity:0}
+#jimg{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 47% 50% at 50% 48%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 47% 50% at 50% 48%,#000 38%,transparent 100%)}
+html:not(.intro) #jimg{animation:slow 26s ease-in-out infinite alternate}
+@keyframes slow{from{transform:scale(1)}to{transform:scale(1.045)}}
+
+/* scene 1: signature creations */
+#L1{z-index:2;pointer-events:none}
+.ghost{position:absolute;left:0;right:0;top:var(--gy,100px);text-align:center;font:400 var(--gh,64px)/1.1 "Playfair Display",Georgia,serif;color:#f5f2ee;letter-spacing:-.005em;white-space:nowrap;opacity:0;transition:opacity 1.2s ease}
+#L1.on .ghost{opacity:1}
+.chips{position:absolute;inset:0}
+.chip{position:absolute;transform:translate(-50%,calc(var(--chip,116px)/-2))}
+.chip .in{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:scale(.7);transition:opacity .5s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.3,0,.15,1)}
+#L1.on .chip .in{opacity:1;transform:none}
+.chip .ring{display:block;width:var(--chip,116px);height:var(--chip,116px);border-radius:50%;padding:4%;background:#0b0b0c;border:1px solid rgba(255,255,255,.22)}
+.chip .ring i{display:block;width:100%;height:100%;border-radius:50%;background:center/cover no-repeat}
+.chip b{margin-top:calc(var(--chip,116px)*.2);font:500 var(--cn,21px)/1.2 Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.chip .in>span:last-child{margin-top:.2em;font:300 var(--cs,17px)/1.3 Inter,sans-serif;color:var(--mut);max-width:calc(var(--chip,116px)*2.3)}
+
+/* scene 2: combos panel */
+#panel{z-index:3;background:radial-gradient(ellipse at 28% 45%,#1a1410 0,#0a0807 62%,#050505 100%);transform:translate3d(0,100%,0);will-change:transform;pointer-events:none}
+.combos{position:absolute;left:var(--pl,760px);top:var(--pt,112px);width:var(--pw,600px);opacity:0;color:var(--ink)}
+.ctitle{display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap}
+.ctitle b{font:500 var(--ph,50px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#e8d9bd}
+.ctitle span{font:500 var(--ph2,22px) "Shippori Mincho",serif;color:#b9a679}
+.swoosh{display:block;height:2px;width:min(100%,420px);margin:.55em 0 .5em;background:linear-gradient(90deg,transparent,var(--red) 20%,var(--red) 80%,transparent);border-radius:2px}
+.csub{font:300 var(--pj,13px)/1 Inter,sans-serif;letter-spacing:.42em;color:var(--mut);margin:0 0 var(--pgap,18px)}
+.combos ul{list-style:none;margin:0;padding:0}
+.combos li{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:baseline;padding:var(--pr,8px) 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:0;transform:translateX(60px);transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform 1s cubic-bezier(.3,0,.05,1)}
+#panel.on .combos li{opacity:1;transform:none}
+#panel.on .combos li:nth-child(2){transition-delay:.06s}#panel.on .combos li:nth-child(3){transition-delay:.12s}#panel.on .combos li:nth-child(4){transition-delay:.18s}#panel.on .combos li:nth-child(5){transition-delay:.24s}#panel.on .combos li:nth-child(6){transition-delay:.3s}#panel.on .combos li:nth-child(7){transition-delay:.36s}#panel.on .combos li:nth-child(8){transition-delay:.42s}#panel.on .combos li:nth-child(9){transition-delay:.48s}
+.combos .n{font:600 var(--pn,22px)/1.2 Inter,sans-serif}
+.combos .n em{font:300 var(--pj,13px) "Shippori Mincho",serif;font-style:normal;color:#8f8a84;margin-left:.7em}
+.combos .d{grid-column:1;margin:.2em 0 0;font:300 var(--pd,13.5px)/1.35 Inter,sans-serif;color:var(--mut)}
+.combos .p{grid-row:1;grid-column:2;font:600 var(--pp,21px)/1 Inter,sans-serif;white-space:nowrap}
+.combos .p small{font-size:.58em;font-weight:400;color:var(--mut);margin-left:.25em}
+.cnote{margin:var(--pgap,14px) 0 0;font:300 11px/1.4 Inter,sans-serif;color:#6f6a64}
+.vk{position:absolute;right:var(--vkr,40px);top:var(--pt,112px);writing-mode:vertical-rl;font:700 var(--vks,54px)/1.15 "Shippori Mincho",serif;color:#c9a24a;opacity:.85;letter-spacing:.1em}
+.portrait .vk,.portrait .combos .d,.portrait .combos .n em{display:none}
+.portrait .ctitle{gap:.3em}
+
+/* scene 3: final call to action */
+#scene{z-index:7;background:var(--bgd);transform:translate3d(0,100%,0);will-change:transform}
+#scene .bg{position:absolute;inset:0;background:url(../assets/hero.jpg) 20% center/cover no-repeat;opacity:.5}
+#scene.on .bg{animation:slow 24s ease-in-out infinite alternate}
+#scene .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(5,5,5,.25) 0,rgba(5,5,5,.88) 80%),linear-gradient(rgba(5,5,5,.7),transparent 30%,transparent 70%,rgba(5,5,5,.85))}
+.cta{position:absolute;left:0;right:0;top:var(--ct,210px);text-align:center;color:#f6eee2;padding:0 18px}
+.cta .eye{margin:0;font:300 var(--cf,13px)/1 Inter,sans-serif;letter-spacing:.42em;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.cta-t{margin:.35em 0 0;font:400 var(--th,104px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em;opacity:0;transform:translateY(24px);transition:opacity .9s ease .1s,transform 1s cubic-bezier(.22,1,.36,1) .1s}
+.cta-t::after{display:none}
+.cta-b{margin-top:var(--tb,34px);display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(18px);transition:opacity .9s ease .3s,transform 1s cubic-bezier(.22,1,.36,1) .3s}
+.cta-b .btn{letter-spacing:.16em;font-size:var(--cf,13px);padding:15px 30px;border-radius:999px;font-weight:500}
+#scene.on .eye,#scene.on .cta-t,#scene.on .cta-b{opacity:1;transform:none}
+.more{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:44px;height:44px;margin-left:-22px;display:grid;place-items:center;opacity:0;transition:opacity 1s 1.2s}
+#scene.on .more{opacity:.9}
+.more i{width:14px;height:14px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg);animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(7px) rotate(45deg)}}
+
+/* lower site */
+#site h2,#site h3{font-family:"Playfair Display","Shippori Mincho",Georgia,serif;font-weight:400}
+#site .card h3{font-size:19px}
+.story{align-items:center;gap:clamp(24px,5vw,72px)}
+.story figure{margin:0;max-height:70vh;overflow:hidden;border-radius:2px}
+.story figure img{width:100%;height:100%;max-height:70vh;object-fit:cover;object-position:50% 40%;display:block}
+.story h2{font-size:clamp(30px,4.6vw,54px);line-height:1.1}
+.story p{color:#cfc9c0;font-weight:300}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ig a{display:block;aspect-ratio:1;overflow:hidden;background:#111}
+.ig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.3,0,.15,1),opacity .4s;opacity:.92}
+.ig a:hover img{transform:scale(1.06);opacity:1}
+
+@media(prefers-reduced-motion:reduce){#jimg,#scene .bg{animation:none!important}#h1 span,.lead p{transition:none}}
+
+.cta-b .btn.o{border-color:rgba(246,238,226,.7);background:transparent}
+.cta-b .btn.o:hover{background:#f6eee2;color:#2B1F14;border-color:#f6eee2}
+@media(max-aspect-ratio:9/10){.lead{bottom:88px}}
+.burger{display:none;width:40px;height:40px;background:none;border:0;padding:0;position:relative;cursor:pointer;color:#fff;order:3}
+.burger i{position:absolute;left:9px;right:9px;height:1.5px;background:currentColor;transition:transform .4s,top .4s}
+.burger i:first-child{top:15px}.burger i:last-child{top:24px}
+.nav.open .burger i:first-child{top:20px;transform:rotate(45deg)}.nav.open .burger i:last-child{top:20px;transform:rotate(-45deg)}
+@media(max-width:760px){
+.nav{grid-template-columns:auto 1fr;grid-template-areas:"b s";row-gap:0;padding-bottom:12px}
+.nav .brand{grid-area:b}.nav .soc{grid-area:s;align-items:center}
+.burger{display:block}
+.nav .links{position:fixed;inset:0;z-index:-1;background:rgba(5,5,5,.97);flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity .4s;overflow:visible;grid-area:auto}
+.nav.open .links{opacity:1;pointer-events:auto}
+.nav .links a{font-size:15px;letter-spacing:.24em;white-space:normal}
+.nav.open,.nav.sc.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent}
+}
+@media(max-aspect-ratio:9/10){#scene .bg{background-position:46% center}}
